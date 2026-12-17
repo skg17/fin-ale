@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "trustme>=1.1"]
+browser = ["playwright>=1.50"]
 
 [project.scripts]
 fin-ale = "fin_ale.cli:main"
@@ -27,3 +28,8 @@ packages = ["src/fin_ale"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+addopts = "--strict-markers -m 'not pyodide and not browser'"
+markers = [
+    "pyodide: the calculation tests in the site's own Python. Needs the built site and Node",
+    "browser: the built site in a real browser. Needs the built site, Playwright and Chrome",
+]

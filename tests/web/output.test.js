@@ -29,6 +29,27 @@ test("how numbers and dates read", () => {
   assert.deepEqual([words.percent(0.004), words.percent(0), words.percent(0.346)], ["under 1%", "0%", "35%"]);
 });
 
+test("dates don't depend on the computer's time zone", () => {
+  const before = process.env.TZ;
+  try {
+    for (const zone of ["Pacific/Kiritimati", "Pacific/Pago_Pago", "UTC"]) {
+      process.env.TZ = zone;
+      assert.equal(words.dayMonthYear("2026-01-01"), "January 1, 2026");
+      assert.equal(words.weekdayDayMonth("2026-11-14"), "Saturday, November 14");
+      assert.equal(words.month(1), "January");
+    }
+  } finally {
+    if (before === undefined) delete process.env.TZ; else process.env.TZ = before;
+  }
+});
+
+test("singular, plural and missing", () => {
+  assert.deepEqual([words.count(1, "play"), words.count(1234, "play"), words.count(2, "person", "people")],
+    ["1 play", "1,234 plays", "2 people"]);
+  assert.deepEqual([words.long(60), words.short(null), words.short(0), words.short(36000)], ["1 minute", "", "0 min", "10 h"]);
+  assert.equal(words.list(["a", "b", "c"]), "a, b, and c");
+});
+
 test("cards without data are left out", () => {
   const recap = example();
   assert.equal(ids(recap).length, 11);

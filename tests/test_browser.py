@@ -1,11 +1,12 @@
 import asyncio
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
 import pytest
 
-from conftest import KEY, MINUTE
+from conftest import KEY, LOG
 from fin_ale.browser import Session
 
 
@@ -29,9 +30,7 @@ class Page:
 
 @pytest.fixture
 def page(jellyfin):
-    for e in jellyfin.entries:
-        jellyfin.library[e["ItemId"]] = {"Id": e["ItemId"], "Type": "Movie", "Name": "Film",
-                                         "RunTimeTicks": 90 * MINUTE, "Genres": ["Drama"]}
+    jellyfin.stock_library()
     return Page()
 
 
@@ -66,6 +65,58 @@ def test_steps_out_of_order(page):
     assert page.call("recap", user="x")["error"]["message"] == "Choose a year first."
 
 
+def watched(number, when):
+    """A start and a stop an hour later, by one person."""
+    day, item = when[:10], f"{number:032x}"
+    return [{"Id": number * 2 + stop, "Type": "VideoPlayback" + "Stopped" * stop, "ItemId": item,
+             "Date": f"{day}T{10 + stop}:00:00Z", "UserId": "a" * 32,
+             "Name": f"Ann {'has finished playing' if stop else 'is playing'} Film {number} on TV"}
+            for stop in (0, 1)]
+
+
+@pytest.mark.parametrize("first_entry, compared", [("2021-12-01", True), ("2022-01-05", False)])
+def test_last_year_is_compared_when_the_log_covers_it(jellyfin, page, first_entry, compared):
+    days = [first_entry] + [f"2022-0{n}-01" for n in range(2, 7)] + [f"2023-0{n}-01" for n in range(2, 9)]
+    jellyfin.entries = [e for n, day in enumerate(days, 1) for e in watched(n, day)]
+    jellyfin.users = [{"Id": "a" * 32, "Name": "Ann"}]
+    page.call("connect", url=jellyfin.url, key=KEY)
+    assert page.call("load", year=2023, zone="UTC")["ok"]["active"] == ["a" * 32]
+    facts = {c["kind"]: c["value"] for c in page.call("recap", user="a" * 32)["ok"]["comparisons"]}
+    assert facts.get("last_year") == (0.4 if compared else None)  # 7 hours after 5
+
+
+def test_a_failed_year_forgets_the_one_before(jellyfin, page):
+    page.call("connect", url=jellyfin.url, key=KEY)
+    assert "ok" in page.call("load", year=2026, zone="UTC")
+    assert page.call("load", year=2025, zone="UTC")["error"]["kind"] == "EmptyHistory"
+    assert page.call("recap", user="x")["error"]["message"] == "Choose a year first."
+
+
+def test_a_new_connection_forgets_the_last_one(jellyfin, page):
+    page.call("connect", url=jellyfin.url, key=KEY)
+    page.call("load", year=2026, zone="UTC")
+    page.call("connect", url=jellyfin.url, key="wrong")
+    assert page.call("recap", user="x")["error"]["message"] == "Choose a year first."
+
+
+def test_the_key_goes_only_in_the_header_and_never_comes_back(jellyfin, page, capfd, caplog):
+    caplog.set_level(0)
+    answers = [page.call("connect", url=jellyfin.url, key=KEY), page.call("load", year=2026, zone="UTC")]
+    jellyfin.override[LOG] = (500, {}, KEY.encode())
+    answers.append(page.call("load", year=2026, zone="UTC"))
+    page.error = "TypeError"
+    answers.append(page.call("connect", url=jellyfin.url, key=KEY))
+    out, err = capfd.readouterr()
+    printed = [r.getMessage() for r in caplog.records if r.name.startswith("fin_ale")]
+    assert KEY not in json.dumps(answers) + out + err and not printed
+    assert {auth for *_, auth in jellyfin.requests} == {None, f'MediaBrowser Token="{KEY}"'}
+    assert all(KEY not in str([path, query]) for _, path, query, _ in jellyfin.requests)
+
+
+def test_unknown_action(page):
+    assert page.call("delete_everything")["error"]["kind"] == "Unexpected"
+
+
 def test_unexpected_errors_hide_their_text(page, monkeypatch):
     def broken(*_):
         raise RuntimeError("secret title")
@@ -80,4 +131,5 @@ def test_the_site_needs_no_command_line_packages():
     import sys
     code = ("import sys; sys.modules.update(dict.fromkeys(['httpx', 'fastapi', 'ssl']));"
             "import fin_ale.browser")
-    subprocess.run([sys.executable, "-c", code], check=True, env={"PYTHONPATH": "src"})
+    subprocess.run([sys.executable, "-c", code], check=True,
+                   env={"PYTHONPATH": str(Path(__file__).parents[1] / "src")})

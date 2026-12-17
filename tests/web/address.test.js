@@ -15,6 +15,17 @@ test("where an address is", () => {
   for (const bad of ["", "jellyfin", "192.168.1.20:8096", "ftp://x", "javascript:alert(1)"]) assert.equal(at(bad), null, bad);
 });
 
+test("the edges of the private ranges, and names dressed up as them", () => {
+  const places = { "http://172.15.0.1": "ip", "http://172.16.0.1": "home", "http://172.31.255.255": "home",
+    "http://100.63.0.1": "ip", "http://100.64.0.1": "home", "http://100.128.0.1": "ip", "http://192.169.0.1": "ip",
+    "http://169.254.1.1": "home", "http://11.0.0.1": "ip", "http://127.9.9.9": "this computer",
+    "http://[fe80::1]": "home", "http://server.home.arpa": "home", "http://app.localhost": "this computer",
+    "http://2130706433": "this computer", // 127.0.0.1 as one number
+    "http://192.168.1.20.example.com": "name", "http://local.example.com": "name", "http://notlocal": "home" };
+  for (const [text, place] of Object.entries(places)) assert.equal(at(text).place, place, text);
+  assert.equal(at("https://good.example@other.example/").host, "other.example"); // the host that would get the key
+});
+
 test("what was found in the browser tests", () => {
   assert.equal(level("http://192.168.1.20:8096", "webkit"), "stop");
   assert.equal(level("http://192.168.1.20:8096", "chromium"), "info");

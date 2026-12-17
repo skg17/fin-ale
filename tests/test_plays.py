@@ -233,3 +233,29 @@ def test_missing_item_id_falls_back_to_the_title():
     assert minutes(Log().play(0, 30, None, title="Film"), movie("f", title="Film")) == [30]
     nameless = Log().start(0, None, sentence="?").start(5, None, sentence="?")
     assert minutes(nameless) == [None, None]
+
+
+def test_a_show_known_only_through_its_episodes():
+    """The show itself can be missing from the library list."""
+    played, lost = identify(
+        Log().start(0, "e1", title="Show - One").start(50, "gone", title="Show - Two"),
+        episode("e1", "One", "s", "Show", genres=["Own"]))
+    assert (played.show.key, played.genres) == ("s", ("Own",))
+    assert (lost.kind, lost.show.library_id) == (Kind.EPISODE, "s")
+
+
+def test_an_episode_without_its_shows_id():
+    loose = LibraryItem("e1", "Episode", "One", series_title="Show")
+    item, = identify(Log().start(0, "e1", title="Show - One"), series("s", "Show", ["Drama"]), loose)
+    assert (item.show.key, item.genres) == ("s", ("Drama",))
+
+
+def test_other_videos_are_neither_movies_nor_shows():
+    item, = identify(Log().start(0, "v", title="Holiday"), LibraryItem("v", "Video", ""))
+    assert (item.kind, item.title) == (Kind.OTHER, "Holiday")
+
+
+def test_two_shows_with_the_same_name_are_not_mixed_up():
+    item, = identify(Log().start(0, "x", title="Twin - Pilot"), series("a", "Twin", ["A"]),
+                     series("b", "Twin", ["B"]))
+    assert (item.show.key, item.genres) == ("title:Twin", ())

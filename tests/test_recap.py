@@ -82,6 +82,22 @@ def test_only_the_chosen_person_is_counted():
     assert "m6" not in result.model_dump_json()
 
 
+def test_leap_day_and_the_last_second_of_the_year():
+    log = five_plays(Log("2028-02-01T12:00")).play("2028-02-29T20:00", 90, "m6")
+    log.play("2028-12-31T23:59:59", 60, "m7")
+    result = build(log, year=2028)
+    assert str(result.busiest_date.date) == "2028-02-29"
+    assert (result.plays, result.months[11].plays, result.months[11].watch_seconds) == (7, 1, 1)
+
+
+def test_months_follow_the_clock_changes():
+    """New York's March is an hour short, but its history still covers all of it."""
+    result = build(five_plays(), zone="America/New_York", since="2026-03-01T05:00")
+    assert [m.coverage for m in result.months][:4] == ["none", "none", "full", "full"]
+    late = build(five_plays(), zone="America/New_York", since="2026-03-01T05:01")
+    assert late.months[2].coverage == "partial"
+
+
 # Coverage
 
 def test_year_not_over():

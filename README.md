@@ -66,6 +66,8 @@ network path could read the key, so only use them on a network you trust.
 node --test "tests/web/*.test.js"
 ```
 
+Two slower layers run the built site in Pyodide and in Chrome. See [testing](docs/testing.md).
+
 Run `tools/build_site.py` again after changing `web` or `src`, then reload the page.
 `tools/make_example.py` remakes the example year.
 

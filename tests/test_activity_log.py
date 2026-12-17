@@ -1,6 +1,6 @@
 import asyncio
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from pydantic import SecretStr
@@ -99,6 +99,40 @@ def test_incomplete_log_is_an_error(jellyfin):
     jellyfin.override[LOG] = (200, {}, json.dumps(page).encode())
     with pytest.raises(errors.InvalidResponse, match="only part"):
         fetch(jellyfin, 2026)
+
+
+def test_an_empty_id_is_no_id(jellyfin):
+    jellyfin.entries = [{**entry(1, "2026-05-01T02:00:00+02:00"), "ItemId": "00000000-0000-0000-0000-000000000000"}]
+    event = fetch(jellyfin, 2026).events[0]
+    assert (event.item_id, event.at) == (None, datetime(2026, 5, 1, tzinfo=UTC))
+
+
+def test_entries_added_while_reading_are_counted_once(jellyfin, monkeypatch):
+    """Before 12.0 the newest come first, so a new entry pushes one onto the next page again."""
+    jellyfin.legacy = True
+    jellyfin.entries = [entry(n, f"2026-05-01T00:{n:02}:00Z") for n in range(1, 21)]
+    real, pages = jellyfin.log_page, []
+
+    def busy(query):
+        pages.append(query)
+        if len(pages) == 4:  # two to find the log's start, then one page of entries
+            jellyfin.entries.append(entry(21, "2026-05-02T00:00:00Z"))
+        return real(query)
+
+    monkeypatch.setattr(jellyfin, "log_page", busy)
+    assert [e.id for e in fetch(jellyfin, 2026).events] == list(range(1, 21))
+
+
+@pytest.mark.parametrize("zone, start, hours", [
+    ("UTC", "2028-01-01T00:00", 366 * 24), ("Pacific/Kiritimati", "2027-12-31T10:00", 366 * 24),
+    ("Pacific/Pago_Pago", "2028-01-01T11:00", 366 * 24), ("Asia/Kolkata", "2027-12-31T18:30", 366 * 24),
+    ("Australia/Sydney", "2027-12-31T13:00", 366 * 24), ("America/New_York", "2028-01-01T05:00", 366 * 24)])
+def test_where_a_year_begins_and_ends(zone, start, hours):
+    window = YearWindow(2028, load_zone(zone))
+    assert window.start == datetime.fromisoformat(start).replace(tzinfo=UTC)
+    assert window.end - window.start == timedelta(hours=hours)
+    assert YearWindow(2029, window.zone).start == window.end
+    assert (window.start - window.read_start, window.read_end - window.end) == (timedelta(days=1),) * 2
 
 
 def test_bad_year_and_zone():

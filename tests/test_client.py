@@ -1,11 +1,12 @@
 import asyncio
+import json
 import logging
 import traceback
 
 import pytest
 from pydantic import SecretStr
 
-from conftest import KEY, LOG
+from conftest import KEY, LOG, FakeJellyfin
 from fin_ale import errors
 from fin_ale.activity_log import ActivityLogSource
 from fin_ale.config import Connection
@@ -99,6 +100,41 @@ def test_proxy_settings_are_ignored(jellyfin, monkeypatch):
     check(jellyfin.url)
 
 
+@pytest.mark.parametrize("path", ["/System/Info/Public", LOG])
+def test_a_redirect_is_never_followed(jellyfin, path):
+    other = FakeJellyfin()
+    try:
+        jellyfin.override[path] = (302, {"Location": other.url + path}, b"")
+        with pytest.raises(errors.Redirected):
+            check(jellyfin.url)
+        assert other.requests == []
+    finally:
+        other.close()
+
+
+def test_cookies_are_not_sent_back(jellyfin):
+    info = json.dumps(jellyfin.info).encode()
+    jellyfin.override["/System/Info/Public"] = (200, {"Set-Cookie": "track=me; Path=/"}, info)
+    check(jellyfin.url)
+    assert len(jellyfin.headers) == 3
+    assert not any("cookie" in (name.lower() for name in sent) for sent in jellyfin.headers)
+
+
+def test_a_server_under_a_path(jellyfin):
+    jellyfin.override["/media/System/Info/Public"] = (200, {}, json.dumps(jellyfin.info).encode())
+    page = {"Items": [], "TotalRecordCount": 0}
+    jellyfin.override["/media" + LOG] = (200, {}, json.dumps(page).encode())
+    check(jellyfin.url + "/media/")
+    assert [path for _, path, *_ in jellyfin.requests] == ["/media/System/Info/Public", "/media" + LOG]
+
+
+def test_unreadable_version(jellyfin):
+    jellyfin.info["Version"] = "nightly"
+    with pytest.raises(errors.InvalidResponse, match="version"):
+        check(jellyfin.url)
+    assert [auth for *_, auth in jellyfin.requests] == [None]
+
+
 def test_key_is_not_logged_or_shown(jellyfin, caplog):
     caplog.set_level(logging.DEBUG)
     assert KEY not in repr(Connection(jellyfin.url, SecretStr(KEY)))
@@ -117,11 +153,28 @@ def test_key_is_not_logged_or_shown(jellyfin, caplog):
 
 @pytest.mark.parametrize("url", [
     "jellyfin.local:8096", "ftp://x", "http://", "http://me:hunter2@host", "http://host/?a=hunter2",
-    "http://host:hunter2"])
+    "http://host:hunter2", "http://hunter2@host", "http://host/#hunter2", "http://host/?", "http://host/#",
+    "http://good.host\\@hunter2", "http://good.host\\.hunter2", "http://ho st", "http://host/a\tb", "http://host/\nhunter2", "http://host\x00",
+    "http://[::1", "javascript:alert(1)", "file:///etc/passwd", ""])
 def test_bad_addresses(url):
     with pytest.raises(errors.InvalidSettings) as caught:
         Connection(url, SecretStr(KEY))
     assert "hunter2" not in str(caught.value)
+
+
+@pytest.mark.parametrize("url, cleaned", [
+    (" http://host:8096/ ", "http://host:8096"), ("https://host/jellyfin//", "https://host/jellyfin"),
+    ("http://192.168.1.20:8096", "http://192.168.1.20:8096"), ("http://[fd00::1]:8096", "http://[fd00::1]:8096")])
+def test_good_addresses(url, cleaned):
+    assert Connection(url, SecretStr(KEY)).url == cleaned
+
+
+@pytest.mark.parametrize("settings", [
+    {"timeout": 0}, {"timeout": -1}, {"timeout": 601}, {"timeout": float("nan")},
+    {"ca_file": "ca.pem", "verify_tls": False}])
+def test_bad_settings(settings):
+    with pytest.raises(errors.InvalidSettings):
+        Connection("https://host", SecretStr(KEY), **settings)
 
 
 @pytest.mark.parametrize("key", ["", 'a"b', "a\r\nb", "a b", "é"])

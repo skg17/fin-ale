@@ -47,6 +47,11 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    # A browser asks for everything at once. The default of 5 makes macOS turn some requests away.
+    request_queue_size = 128
+
+
 if __name__ == "__main__":
     if not (SITE / "index.html").exists():
         raise SystemExit("Run python3 tools/build_site.py first.")
@@ -54,6 +59,6 @@ if __name__ == "__main__":
     Handler.rules = read_headers((SITE / "_headers").read_text())
     print(f"Fin-ale: http://localhost:{port}  (Ctrl+C to stop)")
     try:
-        ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=SITE)).serve_forever()
+        Server(("127.0.0.1", port), partial(Handler, directory=SITE)).serve_forever()
     except KeyboardInterrupt:
         pass

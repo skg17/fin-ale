@@ -304,7 +304,9 @@ $("clear-now").addEventListener("click", () => {
   $("connect-form").reset();
   readForm();
   say($("connect-error"), "");
-  for (const id of ["years", "people", "saved-list", "card-text", "overview", "export-cards"]) $(id).replaceChildren();
+  for (const id of ["years", "people", "saved-list", "card-text", "overview", "export-cards", "server-line",
+    "coverage", "share-what"]) $(id).replaceChildren();
+  $("server-link").removeAttribute("href");
   for (const id of ["card", "export-preview"]) $(id).width = 0;
   $("clear").close();
   show("welcome");

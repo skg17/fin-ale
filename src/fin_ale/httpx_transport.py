@@ -1,6 +1,7 @@
 """Sends requests with httpx, for the command line. The website uses the browser's fetch instead."""
 
 import ssl
+from http.cookiejar import CookieJar, DefaultCookiePolicy
 from typing import Any
 
 import httpx
@@ -17,6 +18,7 @@ class HttpxTransport:
             # Either of these could hand the key to a host the user did not name.
             follow_redirects=False,
             trust_env=False,
+            cookies=CookieJar(DefaultCookiePolicy(allowed_domains=[])),  # keeps none
         )
 
     async def get(self, url: str, params: dict[str, Any], headers: dict[str, str]
