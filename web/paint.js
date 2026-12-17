@@ -1,6 +1,6 @@
 // Drawing tools for the cards: cut-paper shapes and text that always fits.
-export const INK = "#17181C", PAPER = "#F3F5F2", RED = "#EF4C27", MUSTARD = "#F4B41A",
-  TEAL = "#0D6B68", BLUE = "#A9CBD8";
+export const INK = "#0A1D37", PAPER = "#EEF7F5", CORAL = "#FF7052", SAND = "#FFC857",
+  TEAL = "#0A6C78", BLUE = "#93D7DB", LILAC = "#CDB8F5";
 
 const DISPLAY = '"Londrina Solid", "Schibsted Grotesk", system-ui, sans-serif';
 const BODY = '"Schibsted Grotesk", system-ui, sans-serif';
@@ -35,6 +35,75 @@ export class Paint {
     const off = (n) => (((Math.sin((seed + 1) * 12.9 + n * 78.2) * 43758.5) % 1) * lean);
     return [[x + off(1), y + off(2)], [x + w + off(3), y + off(4)],
       [x + w + off(5), y + h + off(6)], [x + off(7), y + h + off(8)]];
+  }
+
+  // The sea from y down: pointed crests and round troughs, as scissors would cut them.
+  // drift slides the crests sideways.
+  wave(y, color, { crest = 150, deep = crest * 0.24, drift = 0, to = this.H } = {}) {
+    const { c, W } = this;
+    c.beginPath();
+    c.moveTo(-crest * 2, to);
+    let x = -crest * (2 - (((drift % 1) + 1) % 1));
+    c.lineTo(x, y);
+    for (let i = 0; x < W + crest; i++) {
+      const wide = crest * (1 + 0.12 * Math.sin(i * 2.3 + crest)), lift = deep * 0.22 * Math.sin(i * 1.7);
+      c.quadraticCurveTo(x + wide * 0.45, y + deep * 2, x + wide, y + lift);
+      x += wide;
+    }
+    c.lineTo(x, to);
+    c.closePath();
+    c.fillStyle = color;
+    c.fill();
+  }
+
+  // A fin with its base on y, its tip leaning right. h is the height of the tip.
+  fin(x, y, w, h, color) {
+    const { c } = this;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo(x + w * 0.3, y - h * 0.82, x + w * 0.94, y - h);
+    c.quadraticCurveTo(x + w * 0.7, y - h * 0.45, x + w, y);
+    c.closePath();
+    c.fillStyle = color;
+    c.fill();
+  }
+
+  // A jellyfish. (x, y) is the middle of the bell's lower edge and r is half its width.
+  jellyfish(x, y, r, bell, arms, { length = 2.2, lean = 0 } = {}) {
+    const { c } = this;
+    c.save();
+    c.translate(x, y);
+    c.rotate(lean);
+    for (let i = 0; i < 5; i++) {
+      const from = (i - 2) * r * 0.36, tall = r * length * (i % 2 ? 0.78 : 1), left = [], right = [];
+      for (let j = 0; j <= 14; j++) {
+        const along = j / 14, half = r * 0.085 * (1 - along * 0.85);
+        const sway = Math.sin(along * 7 + i * 1.3) * r * 0.13 * along + from * along * 0.25;
+        left.push([from + sway - half, along * tall - r * 0.1]);
+        right.unshift([from + sway + half, along * tall - r * 0.1]);
+      }
+      this.shape([...left, ...right], i % 2 ? bell : arms);
+    }
+    c.beginPath();
+    c.moveTo(-r, 0);
+    c.bezierCurveTo(-r * 1.02, -r * 1.36, r * 0.94, -r * 1.42, r, 0);
+    for (let i = 0; i < 5; i++) {
+      c.quadraticCurveTo(r - (i + 0.5) * r * 0.4, r * 0.26, r - (i + 1) * r * 0.4, 0);
+    }
+    c.closePath();
+    c.fillStyle = bell;
+    c.fill();
+    c.restore();
+  }
+
+  // Bubbles, cut a little unevenly. Each is [x, y, radius].
+  bubbles(all, color) {
+    for (const [x, y, r] of all) {
+      this.shape(Array.from({ length: 9 }, (_, i) => {
+        const angle = i / 9 * 2 * Math.PI, far = r * (1 + 0.09 * Math.sin(i * 4 + x));
+        return [x + far * Math.cos(angle), y + far * Math.sin(angle)];
+      }), color);
+    }
   }
 
   // A poster in a cut shape, or a plain shape with the title's first letter.
