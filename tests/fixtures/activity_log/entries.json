@@ -1,0 +1,546 @@
+{
+  "Items": [
+    {
+      "Id": 18,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-02T01:39:52.9224316Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 1 on Device 1",
+      "ItemId": "af30fef1005464812027d688195166b3"
+    },
+    {
+      "Id": 33,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T01:52:48.7670507Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 1 on Device 1",
+      "ItemId": "af30fef1005464812027d688195166b3"
+    },
+    {
+      "Id": 34,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T01:52:50.6612453Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 1 on Device 1",
+      "ItemId": "af30fef1005464812027d688195166b3"
+    },
+    {
+      "Id": 35,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-02T01:53:12.4764157Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 2 on Device 1",
+      "ItemId": "5e5de17c12d99a368f6e10db2a8bd161"
+    },
+    {
+      "Id": 39,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T02:05:22.5891154Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 2 on Device 1",
+      "ItemId": "5e5de17c12d99a368f6e10db2a8bd161"
+    },
+    {
+      "Id": 40,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T02:05:24.1076795Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 2 on Device 1",
+      "ItemId": "5e5de17c12d99a368f6e10db2a8bd161"
+    },
+    {
+      "Id": 41,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-02T02:05:37.9801916Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 3 on Device 1",
+      "ItemId": "b87b59fdb6c3a43364991f9146ecfa04"
+    },
+    {
+      "Id": 75,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T02:18:01.6632467Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 3 on Device 1",
+      "ItemId": "b87b59fdb6c3a43364991f9146ecfa04"
+    },
+    {
+      "Id": 79,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-02T02:26:48.1910921Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 4 on Device 1",
+      "ItemId": "bab0b7dfeb9bd4654c27212ec9a89069"
+    },
+    {
+      "Id": 174,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T03:31:48.184267Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 4 on Device 1",
+      "ItemId": "bab0b7dfeb9bd4654c27212ec9a89069"
+    },
+    {
+      "Id": 175,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T03:41:48.1786231Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 4 on Device 1",
+      "ItemId": "bab0b7dfeb9bd4654c27212ec9a89069"
+    },
+    {
+      "Id": 176,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T03:51:48.3337478Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 4 on Device 1",
+      "ItemId": "bab0b7dfeb9bd4654c27212ec9a89069"
+    },
+    {
+      "Id": 177,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T04:06:48.1791125Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 4 on Device 1",
+      "ItemId": "bab0b7dfeb9bd4654c27212ec9a89069"
+    },
+    {
+      "Id": 196,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-02T08:36:04.1518132Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 5 on Device 2",
+      "ItemId": "a61ca396ff530a0192baa80a0973769c"
+    },
+    {
+      "Id": 197,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-02T08:47:25.0771593Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 5 on Device 2",
+      "ItemId": "a61ca396ff530a0192baa80a0973769c"
+    },
+    {
+      "Id": 223,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-03T11:59:26.877458Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 6 on Device 3",
+      "ItemId": "793dfa0958326092b2e1c24d0aab67c7"
+    },
+    {
+      "Id": 224,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T12:09:26.9102055Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 6 on Device 3",
+      "ItemId": "793dfa0958326092b2e1c24d0aab67c7"
+    },
+    {
+      "Id": 225,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T12:45:54.3954939Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 6 on Device 3",
+      "ItemId": "793dfa0958326092b2e1c24d0aab67c7"
+    },
+    {
+      "Id": 226,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-03T12:46:07.2566944Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 7 on Device 3",
+      "ItemId": "4fc8a07b0da4bed6a461cadfc8d180a6"
+    },
+    {
+      "Id": 227,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T13:10:15.160558Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 7 on Device 3",
+      "ItemId": "4fc8a07b0da4bed6a461cadfc8d180a6"
+    },
+    {
+      "Id": 231,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-03T19:26:35.4385778Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 5 on Device 2",
+      "ItemId": "a61ca396ff530a0192baa80a0973769c"
+    },
+    {
+      "Id": 232,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T19:26:44.5078722Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 5 on Device 2",
+      "ItemId": "a61ca396ff530a0192baa80a0973769c"
+    },
+    {
+      "Id": 233,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-03T19:27:05.2933826Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 8 on Device 2",
+      "ItemId": "b85177de5bafcc7699bdab45689a8f58"
+    },
+    {
+      "Id": 234,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T19:49:49.4094094Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 8 on Device 2",
+      "ItemId": "b85177de5bafcc7699bdab45689a8f58"
+    },
+    {
+      "Id": 235,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-03T19:49:55.6767595Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 9 on Device 2",
+      "ItemId": "20defa928c6d253af4023eea9902c90b"
+    },
+    {
+      "Id": 236,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T19:55:48.5840728Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 9 on Device 2",
+      "ItemId": "20defa928c6d253af4023eea9902c90b"
+    },
+    {
+      "Id": 249,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-03T22:19:14.0835041Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 10 on Device 2",
+      "ItemId": "8ecb84d0822ae33d55773fc153eee4b2"
+    },
+    {
+      "Id": 250,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T22:21:26.7812001Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 10 on Device 2",
+      "ItemId": "8ecb84d0822ae33d55773fc153eee4b2"
+    },
+    {
+      "Id": 251,
+      "Type": "VideoPlayback",
+      "Date": "2024-08-03T22:22:10.9949368Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 10 on Device 2",
+      "ItemId": "8ecb84d0822ae33d55773fc153eee4b2"
+    },
+    {
+      "Id": 252,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2024-08-03T22:47:25.1696754Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 10 on Device 2",
+      "ItemId": "8ecb84d0822ae33d55773fc153eee4b2"
+    },
+    {
+      "Id": 39829,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-13T01:33:33.9886856Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 11 on Device 1",
+      "ItemId": "7ac11bc43ea348e1d6dcb6729aa7e206"
+    },
+    {
+      "Id": 39830,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-13T01:33:35.051226Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 12 on Device 1",
+      "ItemId": "2ae76044e2560bdb12f89cb14712c99e"
+    },
+    {
+      "Id": 39839,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-13T23:46:33.7177647Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 13 on Device 1",
+      "ItemId": "e3d0c9cea6c6a3526f62c6b95211c134"
+    },
+    {
+      "Id": 39840,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T00:07:19.3080561Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 13 on Device 1",
+      "ItemId": "e3d0c9cea6c6a3526f62c6b95211c134"
+    },
+    {
+      "Id": 39841,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-14T00:07:20.4149839Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 14 on Device 1",
+      "ItemId": "aef4baebd675de8eb0ab9f37f45e1d71"
+    },
+    {
+      "Id": 39842,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T00:07:20.9559073Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 13 on Device 1",
+      "ItemId": "e3d0c9cea6c6a3526f62c6b95211c134"
+    },
+    {
+      "Id": 39843,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T00:25:27.2267817Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 14 on Device 1",
+      "ItemId": "aef4baebd675de8eb0ab9f37f45e1d71"
+    },
+    {
+      "Id": 39844,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-14T00:25:37.7755082Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 12 on Device 1",
+      "ItemId": "2ae76044e2560bdb12f89cb14712c99e"
+    },
+    {
+      "Id": 39847,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T00:37:48.5292516Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 12 on Device 1",
+      "ItemId": "2ae76044e2560bdb12f89cb14712c99e"
+    },
+    {
+      "Id": 39848,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-14T00:37:49.3016026Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 15 on Device 1",
+      "ItemId": "cd1b675870f04bf4b0696532b92c2750"
+    },
+    {
+      "Id": 39849,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T00:37:50.0607187Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 12 on Device 1",
+      "ItemId": "2ae76044e2560bdb12f89cb14712c99e"
+    },
+    {
+      "Id": 39850,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-14T01:44:31.8950407Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 16 on Device 1",
+      "ItemId": "08584d04f0e2a94cef28ee24d7d5167c"
+    },
+    {
+      "Id": 39851,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T01:44:32.7075215Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 15 on Device 1",
+      "ItemId": "cd1b675870f04bf4b0696532b92c2750"
+    },
+    {
+      "Id": 39852,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T02:06:35.2662659Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 16 on Device 1",
+      "ItemId": "08584d04f0e2a94cef28ee24d7d5167c"
+    },
+    {
+      "Id": 40068,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-14T23:53:17.0375165Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 16 on Device 1",
+      "ItemId": "08584d04f0e2a94cef28ee24d7d5167c"
+    },
+    {
+      "Id": 40103,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-15T11:48:31.8260424Z",
+      "UserId": "611a34ba47f1359ba405526c3f5cc2fc",
+      "Severity": "Information",
+      "Name": "User 2 is playing Item 17 on Device 4",
+      "ItemId": "6c8241e5209cdf35a42be39e9f95fd9b"
+    },
+    {
+      "Id": 40104,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-15T11:51:36.344475Z",
+      "UserId": "611a34ba47f1359ba405526c3f5cc2fc",
+      "Severity": "Information",
+      "Name": "User 2 is playing Item 17 on Device 4",
+      "ItemId": "6c8241e5209cdf35a42be39e9f95fd9b"
+    },
+    {
+      "Id": 40107,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-15T11:56:59.6073343Z",
+      "UserId": "611a34ba47f1359ba405526c3f5cc2fc",
+      "Severity": "Information",
+      "Name": "User 2 is playing Item 17 on Device 1",
+      "ItemId": "6c8241e5209cdf35a42be39e9f95fd9b"
+    },
+    {
+      "Id": 40108,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-15T11:57:25.0671233Z",
+      "UserId": "611a34ba47f1359ba405526c3f5cc2fc",
+      "Severity": "Information",
+      "Name": "User 2 has finished playing Item 17 on Device 1",
+      "ItemId": "6c8241e5209cdf35a42be39e9f95fd9b"
+    },
+    {
+      "Id": 40110,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-15T11:58:06.2074596Z",
+      "UserId": "611a34ba47f1359ba405526c3f5cc2fc",
+      "Severity": "Information",
+      "Name": "User 2 is playing Item 18 on Device 1",
+      "ItemId": "7c231e0b84c5b1358725970f829e84d3"
+    },
+    {
+      "Id": 40112,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-15T12:17:32.8294901Z",
+      "UserId": "611a34ba47f1359ba405526c3f5cc2fc",
+      "Severity": "Information",
+      "Name": "User 2 has finished playing Item 18 on Device 1",
+      "ItemId": "7c231e0b84c5b1358725970f829e84d3"
+    },
+    {
+      "Id": 40113,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-15T12:18:06.7438398Z",
+      "UserId": "611a34ba47f1359ba405526c3f5cc2fc",
+      "Severity": "Information",
+      "Name": "User 2 is playing Item 19 on Device 1",
+      "ItemId": "cb9709ece78547fd8285a3b483ea780a"
+    },
+    {
+      "Id": 40155,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-15T23:52:25.3745139Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 20 on Device 1",
+      "ItemId": "5c3065e6030ee5911a899f2cc95458d6"
+    },
+    {
+      "Id": 40156,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-15T23:53:26.0595553Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 20 on Device 1",
+      "ItemId": "5c3065e6030ee5911a899f2cc95458d6"
+    },
+    {
+      "Id": 40157,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-15T23:53:30.6501064Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 21 on Device 1",
+      "ItemId": "17f5d4a0f050930a19c91556e9a60c82"
+    },
+    {
+      "Id": 40158,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-16T01:03:01.7081109Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 21 on Device 1",
+      "ItemId": "17f5d4a0f050930a19c91556e9a60c82"
+    },
+    {
+      "Id": 40159,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-16T01:03:02.3506909Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 21 on Device 1",
+      "ItemId": "17f5d4a0f050930a19c91556e9a60c82"
+    },
+    {
+      "Id": 40160,
+      "Type": "VideoPlayback",
+      "Date": "2026-04-16T01:03:04.2157778Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 is playing Item 22 on Device 1",
+      "ItemId": "3e3ee8cb9b90c5803e60af399eb5b95e"
+    },
+    {
+      "Id": 40161,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-16T01:24:38.7306636Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 22 on Device 1",
+      "ItemId": "3e3ee8cb9b90c5803e60af399eb5b95e"
+    },
+    {
+      "Id": 40172,
+      "Type": "VideoPlaybackStopped",
+      "Date": "2026-04-16T08:29:43.6615501Z",
+      "UserId": "db08aac40ca64be0cca9ea0b894e6fed",
+      "Severity": "Information",
+      "Name": "User 1 has finished playing Item 22 on Device 1",
+      "ItemId": "3e3ee8cb9b90c5803e60af399eb5b95e"
+    }
+  ],
+  "TotalRecordCount": 60,
+  "StartIndex": 0
+}
