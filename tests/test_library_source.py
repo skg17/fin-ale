@@ -2,6 +2,7 @@ import asyncio
 from datetime import timedelta
 
 import pytest
+from logs import Log
 from pydantic import SecretStr
 
 from conftest import KEY, MINUTE
@@ -9,7 +10,6 @@ from fin_ale import errors
 from fin_ale.config import Connection
 from fin_ale.jellyfin import JellyfinClient
 from fin_ale.library_source import AT_ONCE, LibrarySource
-from logs import Log
 
 
 def use(fake, action, **sizes):
@@ -59,7 +59,7 @@ def test_unknown_ids_do_not_bring_in_folders(jellyfin):
     """Jellyfin answers with its top folders when it recognises none of the ids."""
     lookup = use(jellyfin, lambda s: s.fetch(Log().start(0, "gone").events))
     assert lookup.found == 0
-    assert not lookup.library._items
+    assert not lookup.library._items  # pylint: disable=protected-access
 
 
 def test_nothing_played(jellyfin):

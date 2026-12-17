@@ -54,7 +54,8 @@ def test_the_site_holds_everything_it_needs(build):
 def test_the_python_in_the_site_runs_without_command_line_packages(build):
     build.main()
     bundle = build.SITE / "fin_ale.zip"
-    names = set(zipfile.ZipFile(bundle).namelist())
+    with zipfile.ZipFile(bundle) as files:
+        names = set(files.namelist())
     assert "fin_ale/browser.py" in names
     assert not names & {"fin_ale/cli.py", "fin_ale/app.py", "fin_ale/httpx_transport.py"}
     code = ("import sys; sys.modules.update(dict.fromkeys(['httpx', 'fastapi', 'ssl'])); "
@@ -133,8 +134,9 @@ def capture(jellyfin, monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", ["capture_fixtures.py"])
     monkeypatch.setattr("builtins.input", lambda _: jellyfin.url)
     monkeypatch.setattr("getpass.getpass", lambda _: KEY)
-    for path in ("/System/Info", "/Plugins", "/System/Configuration", "/ScheduledTasks"):
-        answer = jellyfin.info if path == "/System/Info" else [] if path in ("/Plugins", "/ScheduledTasks") else {}
+    answers = {"/System/Info": jellyfin.info, "/System/Configuration": {}, "/Plugins": [],
+               "/ScheduledTasks": []}
+    for path, answer in answers.items():
         jellyfin.override[path] = (200, {}, json.dumps(answer).encode())
     return capture
 
@@ -142,7 +144,8 @@ def capture(jellyfin, monkeypatch, tmp_path):
 def test_a_capture_holds_no_names_ids_dates_or_key(capture, jellyfin, tmp_path, capsys):
     private = {"names": ["Priya", "Secret Film", "Bedroom TV"], "id": "c0ffee" * 5 + "ab", "item": "beef" * 8}
     jellyfin.entries = [
-        {"Id": n, "Type": "VideoPlayback" + "Stopped" * (n % 2), "Date": f"2026-05-0{1 + n // 2}T2{n % 2}:15:00Z",
+        {"Id": n, "Type": "VideoPlayback" + "Stopped" * (n % 2),
+         "Date": f"2026-05-0{1 + n // 2}T2{n % 2}:15:00Z",
          "UserId": private["id"], "ItemId": private["item"], "Severity": "Information",
          "Name": f"Priya {'has finished playing' if n % 2 else 'is playing'} Secret Film on Bedroom TV"}
         for n in range(6)]

@@ -204,7 +204,10 @@ def year_of(year, plays):
 
 def test_last_year_needs_both_years_in_full():
     this, last = year_of(2026, 60), year_of(2025, 40)
-    kinds = lambda r: [c.kind for c in r.comparisons]  # noqa: E731
+
+    def kinds(result):
+        return [c.kind for c in result.comparisons]
+
     both = build(this, previous=last.history(2025))
     assert kinds(both) == ["last_year", "days_non_stop", "moon_trips"]
     assert both.comparisons[0].value == 0.5
@@ -274,7 +277,7 @@ def test_every_flag_names_a_field():
 def test_every_field_and_code_is_documented():
     page = Path(__file__).parents[1] / "docs" / "recap-data.md"
     documented = set(re.findall(r"`([a-z_]+)`", page.read_text()))
-    models = [m for m in vars(recap).values() if isinstance(m, type) and issubclass(m, recap._Data)]
+    models = [m for m in vars(recap).values() if isinstance(m, type) and issubclass(m, recap._Data)]  # pylint: disable=protected-access
     names = {f for m in models for f in m.model_fields}
     codes = {*recap.Missing.__args__, *recap.Note.__args__}
     assert names | codes <= documented

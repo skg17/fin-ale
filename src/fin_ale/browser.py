@@ -81,7 +81,8 @@ class Session:
             result = await actions[name](progress=progress, **json.loads(arguments))
         except errors.FinAleError as err:
             return _failure(type(err).__name__, str(err))
-        except Exception as err:  # noqa: BLE001 - the text could hold viewing history
+        except Exception as err:  # pylint: disable=broad-exception-caught
+            # Only its type is shown, because the text could hold viewing history.
             return _failure("Unexpected", f"Fin-ale hit a problem it didn't expect "
                                           f"({type(err).__name__}).")
         return json.dumps({"ok": result})

@@ -6,7 +6,6 @@ Uses the Google Chrome that is installed. Set FIN_ALE_BROWSER to another Playwri
 msedge, or to chromium after "playwright install chromium". Left out of a plain pytest run."""
 
 import importlib.util
-import io
 import json
 import os
 import re
@@ -215,7 +214,7 @@ def test_clear_data_forgets_everything(tab, jellyfin):
     tab.wait_for_selector("#welcome:visible")
 
 
-def test_a_saved_recap_returns_and_can_be_deleted(tab, site):
+def test_a_saved_recap_returns_and_can_be_deleted(tab):
     recap = json.loads((ROOT / "web" / "example.json").read_text())
     entry = [{"made": "2026-01-02T00:00:00Z", "recap": recap}]
     tab.evaluate("text => localStorage.setItem('fin-ale.recaps', text)", json.dumps(entry))
@@ -265,11 +264,11 @@ def test_saving_images(tab):
         with tab.expect_download() as download:
             tab.click("#save-images")
         assert download.value.suggested_filename == "fin-ale-2025.zip"
-        files = zipfile.ZipFile(io.BytesIO(Path(download.value.path()).read_bytes()))
-        assert files.testzip() is None
-        assert len(files.namelist()) == 10 and files.namelist()[0] == "fin-ale-2025-01-intro.png"
-        assert not any("household" in name for name in files.namelist())
-        assert {picture_size(files.read(name)) for name in files.namelist()} == {size}
+        with zipfile.ZipFile(download.value.path()) as files:
+            assert files.testzip() is None
+            assert len(files.namelist()) == 10 and files.namelist()[0] == "fin-ale-2025-01-intro.png"
+            assert not any("household" in name for name in files.namelist())
+            assert {picture_size(files.read(name)) for name in files.namelist()} == {size}
     for box in tab.locator("#export-cards input").all()[1:]:
         box.uncheck()
     with tab.expect_download() as download:

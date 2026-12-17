@@ -22,6 +22,6 @@ def test_calculations_in_pyodide():
     folders = {name: str(Path(importlib.import_module(name).__file__).parent) for name in PACKAGES}
     folders["py.py"] = str(Path(folders["pytest"]).with_name("py.py"))  # a single file, part of pytest
     done = subprocess.run(["node", Path(__file__).with_name("run.mjs"), json.dumps(folders)],
-                          capture_output=True, text=True, timeout=300)
+                          capture_output=True, text=True, timeout=300, check=False)
     print(done.stdout[-5000:], done.stderr[-5000:])
     assert done.returncode == 0 and " passed" in done.stdout

@@ -10,9 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fin_ale.history import EventKind, PlaybackEvent, PlaybackHistory, YearWindow, load_zone  # noqa: E402
-from fin_ale.library import Library, LibraryItem  # noqa: E402
-from fin_ale.recap import build_recap  # noqa: E402
+# pylint: disable=wrong-import-position
+from fin_ale.history import EventKind, PlaybackEvent, PlaybackHistory, YearWindow, load_zone
+from fin_ale.library import Library, LibraryItem
+from fin_ale.recap import build_recap
 
 SHOWS = [("Harbour Lights", 52, ("Drama", "Crime"), 60), ("The Night Desk", 24, ("Comedy",), 48),
          ("Small Orchard", 45, ("Drama",), 20), ("Cold Harbour Road", 50, ("Mystery",), 14),

@@ -154,7 +154,8 @@ def test_key_is_not_logged_or_shown(jellyfin, caplog):
 @pytest.mark.parametrize("url", [
     "jellyfin.local:8096", "ftp://x", "http://", "http://me:hunter2@host", "http://host/?a=hunter2",
     "http://host:hunter2", "http://hunter2@host", "http://host/#hunter2", "http://host/?", "http://host/#",
-    "http://good.host\\@hunter2", "http://good.host\\.hunter2", "http://ho st", "http://host/a\tb", "http://host/\nhunter2", "http://host\x00",
+    "http://good.host\\@hunter2", "http://good.host\\.hunter2", "http://ho st",
+    "http://host/a\tb", "http://host/\nhunter2", "http://host\x00",
     "http://[::1", "javascript:alert(1)", "file:///etc/passwd", ""])
 def test_bad_addresses(url):
     with pytest.raises(errors.InvalidSettings) as caught:
@@ -164,7 +165,8 @@ def test_bad_addresses(url):
 
 @pytest.mark.parametrize("url, cleaned", [
     (" http://host:8096/ ", "http://host:8096"), ("https://host/jellyfin//", "https://host/jellyfin"),
-    ("http://192.168.1.20:8096", "http://192.168.1.20:8096"), ("http://[fd00::1]:8096", "http://[fd00::1]:8096")])
+    ("http://192.168.1.20:8096", "http://192.168.1.20:8096"),
+    ("http://[fd00::1]:8096", "http://[fd00::1]:8096")])
 def test_good_addresses(url, cleaned):
     assert Connection(url, SecretStr(KEY)).url == cleaned
 

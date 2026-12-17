@@ -10,6 +10,8 @@ this computer ([conftest.py](../tests/conftest.py)) and the saved, anonymised sa
 | 3. Calculations in the site's Python | `pytest -m pyodide` | 1, which runs 195 | 4 s | Layer 1, Node, the built site |
 | 4. The site in a browser | `pytest -m browser` | 11 | 17 s | Layer 1, `.[browser]`, Google Chrome, the built site |
 
+Linting is separate: `pylint src tools tests`. See [Linting](#linting).
+
 Times are from the Mac they were written on. A plain `pytest` leaves out layers 3 and 4. Asking for one of
 them without what it needs is a failure, not a skip, so CI can't pass by accident.
 
@@ -83,16 +85,28 @@ site ships. Visitors get Python 3.14 and pydantic 2.12.5 from there, not the ver
 It uses the installed Google Chrome, offline. For another browser, set `FIN_ALE_BROWSER` to a Playwright
 channel such as `msedge`, or to `chromium` after `playwright install chromium`.
 
+## Linting
+
+```bash
+.venv/bin/pylint src tools tests
+```
+
+Pylint comes with `.[dev]` and takes about 5 seconds. Any message at all fails the command. The settings are in
+[pyproject.toml](../pyproject.toml). Turned off, each for the whole project: missing docstrings, size limits such
+as "too many locals", and four style rules that clash with how the code or pytest works. The JavaScript isn't
+linted, because pylint only reads Python.
+
 ## For CI
 
 | Job | Runs on | Steps |
 | --- | --- | --- |
+| `lint` | Python 3.14 | `pip install '.[dev]'`, `pylint src tools tests` |
 | `python` | Python 3.11, 3.12, 3.13 and 3.14 | `pip install '.[dev]'`, `pytest` |
 | `web` | Node, any `python3` | `node --test "tests/web/*.test.js"` |
 | `site` | Python 3.14, Node, Chrome | `pip install '.[dev,browser]'`, `python tools/build_site.py`, `pytest -m pyodide`, `pytest -m browser` |
 
 - **Jobs:** they don't depend on each other, so they can run side by side.
-- **Versions used here:** Python 3.11 to 3.14, Node 25.2, pytest 9.2, Playwright 1.66. Node must be 21 or
+- **Versions used here:** Python 3.11 to 3.14, Node 25.2, pytest 9.2, pylint 4.2, Playwright 1.66. Node must be 21 or
   later, because the command uses a pattern. Other Node versions haven't been tried.
 - **Browser:** GitHub's Ubuntu machines come with Google Chrome, so no browser install should be needed. If yours
   doesn't, run `playwright install --with-deps chromium` and set `FIN_ALE_BROWSER=chromium`.
@@ -100,6 +114,7 @@ channel such as `msedge`, or to `chromium` after `playwright install chromium`.
   run downloads Pyodide. The build checks every file against its pinned hash either way.
 - **Secrets:** none. `permissions: contents: read` is enough.
 - **Package versions aren't locked**, so a new release of a dependency can break a run without any change here.
+  Pylint is the likeliest, because new versions add checks. Pin it (`pylint==4.2.0`) if that gets annoying.
 
 ## Not covered
 

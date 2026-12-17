@@ -102,7 +102,8 @@ def test_incomplete_log_is_an_error(jellyfin):
 
 
 def test_an_empty_id_is_no_id(jellyfin):
-    jellyfin.entries = [{**entry(1, "2026-05-01T02:00:00+02:00"), "ItemId": "00000000-0000-0000-0000-000000000000"}]
+    zeros = "00000000-0000-0000-0000-000000000000"
+    jellyfin.entries = [{**entry(1, "2026-05-01T02:00:00+02:00"), "ItemId": zeros}]
     event = fetch(jellyfin, 2026).events[0]
     assert (event.item_id, event.at) == (None, datetime(2026, 5, 1, tzinfo=UTC))
 

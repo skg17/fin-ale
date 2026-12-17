@@ -64,6 +64,7 @@ network path could read the key, so only use them on a network you trust.
 ```bash
 .venv/bin/pytest
 node --test "tests/web/*.test.js"
+.venv/bin/pylint src tools tests
 ```
 
 Two slower layers run the built site in Pyodide and in Chrome. See [testing](docs/testing.md).

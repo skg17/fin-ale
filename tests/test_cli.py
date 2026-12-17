@@ -96,7 +96,7 @@ def test_settings_from_the_environment(jellyfin, capsys, monkeypatch):
     assert "2026 (America/New_York)" in capsys.readouterr().out
 
 
-def test_the_key_has_no_option(capsys):
+def test_the_key_has_no_option():
     """An option would leave it in the shell's history."""
     for option in ("--key", "--api-key"):
         with pytest.raises(SystemExit):

@@ -41,7 +41,7 @@ COLUMNS = ("rowid, DateCreated, UserId, ItemId, ItemType, ItemName, "
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     """Following a redirect would resend the key, possibly to another host."""
-    def redirect_request(self, *args, **kwargs):
+    def redirect_request(self, *_args, **_kwargs):
         return None
 
 

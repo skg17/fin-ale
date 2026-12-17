@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "trustme>=1.1"]
+dev = ["pylint>=4", "pytest>=8", "trustme>=1.1"]
 browser = ["playwright>=1.50"]
 
 [project.scripts]
@@ -32,4 +32,31 @@ addopts = "--strict-markers -m 'not pyodide and not browser'"
 markers = [
     "pyodide: the calculation tests in the site's own Python. Needs the built site and Node",
     "browser: the built site in a real browser. Needs the built site, Playwright and Chrome",
+]
+
+[tool.pylint.main]
+py-version = "3.11"
+recursive = true
+source-roots = ["src", "tests", "tools"]
+ignored-modules = ["playwright"]  # only the browser tests install it
+
+[tool.pylint.format]
+max-line-length = 110
+
+[tool.pylint.basic]
+good-names-rgxs = ["do_[A-Z]+"]  # names that http.server looks for
+
+[tool.pylint.variables]
+allowed-redefined-builtins = ["id", "type"]
+
+[tool.pylint."messages control"]
+disable = [
+    "missing-docstring",  # written where a name doesn't say enough
+    "import-outside-toplevel",  # keeps command line packages out of the browser
+    "redefined-outer-name",  # how pytest passes fixtures
+    "use-implicit-booleaness-not-comparison",  # in a test, == [] says more
+    "use-dict-literal",
+    # Size limits
+    "too-few-public-methods", "too-many-arguments", "too-many-branches", "too-many-instance-attributes",
+    "too-many-locals", "too-many-positional-arguments", "too-many-statements",
 ]
