@@ -1,0 +1,39 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: fin-ale
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.14"
+    - name: Install dependencies
+      run: python3 tools/build_site.py
+    - name: Build site
+      run: |
+        python -m pip install --upgrade pip
+        pip install '.[dev,browser]'
+    - name: Lint with pylint
+      run: pylint src tools tests
+    - name: Test with pytest
+      run: |
+        pytest
+        node --test "tests/web/*.test.js"
+        pytest -m pyodide
+        pytest -m browser
