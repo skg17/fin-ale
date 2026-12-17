@@ -14,6 +14,7 @@ import trustme
 FIXTURES = Path(__file__).parent / "fixtures"
 KEY = "testkey0123456789"
 LOG = "/System/ActivityLog/Entries"
+MINUTE = 600_000_000  # Jellyfin's ticks
 
 
 def load(name):
@@ -24,6 +25,10 @@ class FakeJellyfin:
     def __init__(self, certificate=None):
         self.info = load("system/info_public.json")
         self.entries = load("activity_log/entries.json")["Items"]
+        self.users = [{"Id": e["UserId"], "Name": e["Name"].split(" is ")[0]} for e in self.entries
+                      if " is playing" in e["Name"]]
+        self.users = list({u["Id"]: u for u in self.users}.values())
+        self.library = {}  # id: item, as /Items returns it
         self.legacy = False  # before 12.0: no type, maxDate or sorting
         self.override = {}  # path: (status, headers, body)
         self.delay = threading.Event()
@@ -68,11 +73,23 @@ class FakeJellyfin:
             return self.override[path]
         if path == "/System/Info/Public":
             return 200, {}, json.dumps(self.info).encode()
-        if path != LOG:
+        if path not in (LOG, "/Users", "/Items"):
             return 404, {}, b""
         if auth != f'MediaBrowser Token="{KEY}"':
             return 401, {}, b""
-        return 200, {}, json.dumps(self.log_page(query)).encode()
+        answer = {LOG: self.log_page, "/Items": self.items_page, "/Users": lambda _: self.users}[path]
+        return 200, {}, json.dumps(answer(query)).encode()
+
+    def items_page(self, query):
+        if "ids" in query:
+            found = [self.library[i] for i in query["ids"].split(",") if i in self.library]
+            # The real server ignores an empty filter and lists its top folders.
+            found = found or [{"Id": "f" * 32, "Type": "CollectionFolder", "Name": "Movies"}]
+            return {"Items": found, "TotalRecordCount": len(found)}
+        kinds = query["includeItemTypes"].split(",")
+        items = [i for i in self.library.values() if i["Type"] in kinds]
+        start = int(query["startIndex"])
+        return {"Items": items[start:start + int(query["limit"])], "TotalRecordCount": len(items)}
 
     def log_page(self, query):
         def when(text):

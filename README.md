@@ -3,7 +3,7 @@
 A self-hosted yearly recap for [Jellyfin](https://jellyfin.org), made from your own server's history.
 
 **Early development.** Fin-ale can connect to a server and read a year of its activity log, and has the
-calculations that turn it into a recap. Looking up items in the library, and the recap pages, are not built yet.
+turn it into one person's recap on the command line. The recap pages are not built yet.
 
 ## Try it
 
@@ -15,10 +15,12 @@ python3 -m venv .venv
 .venv/bin/pip install '.[dev]'
 .venv/bin/fin-ale check --url http://jellyfin.local:8096
 .venv/bin/fin-ale fetch --url http://jellyfin.local:8096 --year 2026 --timezone America/New_York
+.venv/bin/fin-ale recap --url http://jellyfin.local:8096 --year 2026 --timezone America/New_York
 ```
 
 `check` tests the connection. `fetch` also reads the year and prints counts of raw log entries,
-which are not the recap's play counts. Both ask for the API key at a hidden prompt.
+which are not the recap's play counts. `recap` asks whose year to show, looks up what they played in the
+library, and prints it. All three ask for the API key at a hidden prompt.
 
 | Setting | Option | Environment variable |
 | --- | --- | --- |
@@ -53,9 +55,11 @@ An editable install (`-e`) also works, but if macOS marks its `.pth` file as hid
 | Module in `src/fin_ale` | Job |
 | --- | --- |
 | `config.py` | Connection settings and their validation |
-| `jellyfin.py` | HTTP client: server check, sign-in, error mapping |
+| `jellyfin.py` | Client: server check, sign-in, error mapping |
+| `httpx_transport.py` | Sends the client's requests from the command line |
 | `history.py` | Year window, playback events, and the interface every history source implements |
 | `activity_log.py` | Reads that history from Jellyfin's activity log |
+| `library_source.py` | Reads people, shows, movies and played items from Jellyfin |
 | `library.py` | Works out what was played: movie, episode, show, genres, deleted items |
 | `plays.py` | Turns log entries into plays with estimated watch time |
 | `recap.py` | One person's year as plain data |

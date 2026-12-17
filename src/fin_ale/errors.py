@@ -13,6 +13,11 @@ class ServerUnreachable(FinAleError):
     pass
 
 
+class BrowserBlocked(ServerUnreachable):
+    """The browser gave no answer and no reason: a wrong address, CORS, mixed content and a
+    refused local network permission all look the same to a page."""
+
+
 class ServerTimeout(ServerUnreachable):
     pass
 
@@ -47,6 +52,10 @@ class ServerFailure(FinAleError):
 
 class InvalidResponse(FinAleError):
     """The answer did not have the documented shape."""
+
+
+class TooMuchData(FinAleError):
+    pass
 
 
 class EmptyHistory(FinAleError):

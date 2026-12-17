@@ -3,7 +3,7 @@ import asyncio
 import httpx
 import pytest
 
-from conftest import KEY
+from conftest import KEY, MINUTE
 from fin_ale.app import create_app
 from fin_ale.cli import main
 
@@ -59,3 +59,20 @@ def test_web_app_starts():
 
     assert asyncio.run(get("/health")).json()["status"] == "ok"
     assert asyncio.run(get("/docs")).status_code == 404
+
+
+def test_recap(jellyfin, capsys, tmp_path):
+    for e in jellyfin.entries:
+        jellyfin.library[e["ItemId"]] = {
+            "Id": e["ItemId"], "Type": "Movie", "Name": "Film " + e["ItemId"][:4],
+            "RunTimeTicks": 90 * MINUTE, "Genres": ["Drama"]}
+    command = ["recap", "--url", jellyfin.url, "--year", "2026", "--timezone", "UTC", "--user"]
+    assert main([*command, "user 1"]) == 0
+    out = capsys.readouterr().out
+    assert "User 1 in 2026" in out and "1. Film " in out and "Drama 100%" in out
+    assert "cover 100% of watch time" in out
+    shareable = out[out.index("How complete it is"):]
+    assert "Film" not in shareable and "User 1" not in shareable
+    assert list(tmp_path.iterdir()) == []
+    assert main([*command, "nobody"]) == 1
+    assert "no one by that name" in capsys.readouterr().err

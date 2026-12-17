@@ -1,4 +1,4 @@
-"""The fin-ale command: connect to Jellyfin and read a year of activity."""
+"""The fin-ale command: connect to Jellyfin, read a year of activity, and print a recap."""
 
 import argparse
 import asyncio
@@ -16,6 +16,8 @@ from .config import Connection
 from .errors import FinAleError, InvalidSettings
 from .history import EventKind, PlaybackHistory, YearWindow, load_zone
 from .jellyfin import JellyfinClient
+from .library_source import LibraryLookup, LibrarySource, User
+from .recap import Recap, build_recap
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -45,14 +47,17 @@ def _parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", parents=[shared], help="test the connection")
     fetch = commands.add_parser("fetch", parents=[shared], help="read one year of activity")
-    fetch.add_argument("--year", type=int, required=True)
-    fetch.add_argument("--timezone", default=os.environ.get("FIN_ALE_TIMEZONE"),
-                       help="such as America/New_York")
+    recap = commands.add_parser("recap", parents=[shared], help="print one person's year")
+    recap.add_argument("--user", help="whose recap, by name (asked for if left out)")
+    for command in (fetch, recap):
+        command.add_argument("--year", type=int, required=True)
+        command.add_argument("--timezone", default=os.environ.get("FIN_ALE_TIMEZONE"),
+                             help="such as America/New_York")
     return parser
 
 
 def _window(args: argparse.Namespace) -> YearWindow | None:
-    if args.command != "fetch":
+    if args.command == "check":
         return None
     zone = load_zone(args.timezone or _ask("Time zone (such as America/New_York): ", "--timezone"))
     window = YearWindow(args.year, zone)
@@ -90,8 +95,65 @@ async def _run(args: argparse.Namespace, window: YearWindow | None, connection: 
                                        if oldest else "The activity log is empty so far."))
             return 0
         print(f"Reading {window.year}...")
-        _report(await source.fetch(window))
+        history = await source.fetch(window)
+        if args.command == "fetch":
+            _report(history)
+            return 0
+        library = LibrarySource(client)
+        user = _choose(await library.users(), args.user)
+        print("Looking up what was played in your library...")
+        lookup = await library.fetch(history.events)
+    _print_recap(build_recap(history, lookup.library, user.id, now=datetime.now(UTC),
+                             user_name=user.name), lookup)
     return 0
+
+
+def _choose(users: list[User], name: str | None) -> User:
+    if not name:
+        print("People: " + ", ".join(_printable(u.name) for u in users))
+        name = _ask("Whose recap? ", "--user")
+    # Jellyfin's user names ignore case, so at most one can match.
+    for user in users:
+        if user.name.casefold() == name.casefold():
+            return user
+    raise InvalidSettings("There is no one by that name on this server.")
+
+
+def _print_recap(recap: Recap, lookup: LibraryLookup) -> None:
+    def line(label: str, text: str) -> None:
+        print(f"  {label:<16}{_printable(text)}")
+
+    def ranked(label: str, rows: list[str]) -> None:
+        for n, row in enumerate(rows):
+            line("" if n else label, f"{n + 1}. {row}")
+
+    print(f"\n{_printable(recap.person.name or 'Someone')} in {recap.year}"
+          f"{' so far' if recap.period.so_far else ''}")
+    line("Watch time", _hours(recap.watch_seconds))
+    line("Plays", f"{recap.plays:,}")
+    ranked("Top shows", [f"{s.title} ({_hours(s.watch_seconds)})" for s in recap.top_shows])
+    ranked("Top movies", [f"{m.title} ({m.plays} plays)" for m in recap.top_movies])
+    ranked("Top episodes", [f"{e.show or '?'}: {e.title} ({e.plays} plays)"
+                            for e in recap.top_episodes])
+    ranked("Top genres", [f"{g.name} {g.share:.0%}" for g in recap.top_genres[:5]])
+    if recap.busiest_date:
+        line("Biggest day", f"{recap.busiest_date.date} ({_hours(recap.busiest_date.watch_seconds)})")
+    if recap.busiest_hour:
+        line("Busiest hour", f"{recap.busiest_hour.hour}:00")
+
+    print("\nHow complete it is (no titles or names, so safe to share)")
+    line("Library items", f"{lookup.found:,} of {lookup.asked:,} played items found")
+    line("Plays", f"{recap.plays:,}, {recap.plays_with_time:,} with watch time, "
+                  f"{recap.unknown_plays:,} unidentified")
+    line("Genres", "none" if recap.genre_coverage is None else
+         f"cover {recap.genre_coverage:.0%} of watch time")
+    hidden = [f"{name} ({flag.missing})" for name, flag in recap.flags.items() if flag.missing]
+    line("Left out", ", ".join(hidden) or "nothing")
+    print("\nWatch time is an estimate. Nothing was saved.")
+
+
+def _hours(seconds: int | None) -> str:
+    return "unknown" if seconds is None else f"about {seconds / 3600:,.1f} hours"
 
 
 def _report(history: PlaybackHistory) -> None:
