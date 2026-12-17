@@ -17,6 +17,12 @@ def load_zone(name: str) -> ZoneInfo:
             "Unknown time zone. Use a name like America/New_York or Europe/London.") from None
 
 
+def plain_id(value: str) -> str:
+    """One spelling for Jellyfin's ids. An all-zero id means there isn't one."""
+    plain = value.replace("-", "").lower()
+    return plain if plain.strip("0") else ""
+
+
 @dataclass(frozen=True)
 class YearWindow:
     """One calendar year in a named time zone."""

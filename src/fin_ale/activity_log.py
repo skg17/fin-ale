@@ -6,7 +6,7 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, Field, ValidationError
 
 from .errors import EmptyHistory, InvalidResponse
-from .history import EventKind, PlaybackEvent, PlaybackHistory, YearWindow
+from .history import EventKind, PlaybackEvent, PlaybackHistory, YearWindow, plain_id
 from .jellyfin import JellyfinClient
 
 T = TypeVar("T", bound=BaseModel)
@@ -37,7 +37,7 @@ class _Entry(_Identified, _Dated):
     def to_event(self) -> PlaybackEvent:
         return PlaybackEvent(
             id=self.Id, kind=KINDS[self.Type], at=self.utc(),
-            user_id=_plain_id(self.UserId), item_id=_plain_id(self.ItemId or "") or None,
+            user_id=plain_id(self.UserId), item_id=plain_id(self.ItemId or "") or None,
             description=self.Name)
 
 
@@ -117,11 +117,6 @@ def _parse(model: type[T], item: dict[str, Any]) -> T:
 def _unexpected(field: str = "") -> InvalidResponse:
     detail = f" The problem is in the {field} field." if field else ""
     return InvalidResponse(f"Jellyfin's activity log came back in an unexpected format.{detail}")
-
-
-def _plain_id(value: str) -> str:
-    plain = value.replace("-", "").lower()
-    return plain if plain.strip("0") else ""
 
 
 def _utc_text(when: datetime) -> str:

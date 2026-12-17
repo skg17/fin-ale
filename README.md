@@ -2,8 +2,8 @@
 
 A self-hosted yearly recap for [Jellyfin](https://jellyfin.org), made from your own server's history.
 
-**Early development.** Fin-ale can connect to a server and read a year of its activity log.
-The recap itself is not built yet.
+**Early development.** Fin-ale can connect to a server and read a year of its activity log, and has the
+calculations that turn it into a recap. Looking up items in the library, and the recap pages, are not built yet.
 
 ## Try it
 
@@ -56,10 +56,13 @@ An editable install (`-e`) also works, but if macOS marks its `.pth` file as hid
 | `jellyfin.py` | HTTP client: server check, sign-in, error mapping |
 | `history.py` | Year window, playback events, and the interface every history source implements |
 | `activity_log.py` | Reads that history from Jellyfin's activity log |
+| `library.py` | Works out what was played: movie, episode, show, genres, deleted items |
+| `plays.py` | Turns log entries into plays with estimated watch time |
+| `recap.py` | One person's year as plain data |
 | `errors.py` | Every failure a person can be shown |
 | `cli.py` | The `fin-ale` command |
 | `app.py` | FastAPI app. Only a health check so far |
 
 Design notes are in [docs](docs): [features](docs/feature-outline.md),
-[metric definitions](docs/metrics.md) and
+[metric definitions](docs/metrics.md), [recap data](docs/recap-data.md) and
 [data sources](docs/playback-reporting-compatibility.md).
