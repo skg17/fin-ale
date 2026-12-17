@@ -1,0 +1,422 @@
+{
+ "schema_version": 1,
+ "year": 2025,
+ "time_zone": "Europe/London",
+ "person": {
+  "id": "sam",
+  "name": "Sam"
+ },
+ "period": {
+  "first_day": "2025-01-01",
+  "last_day": "2025-12-31",
+  "log_starts": "2024-08-02",
+  "complete": true,
+  "so_far": false
+ },
+ "plays": 179,
+ "plays_with_time": 179,
+ "unknown_plays": 0,
+ "watch_seconds": 474000,
+ "household": {
+  "people": 3,
+  "plays": 439,
+  "plays_with_time": 439,
+  "watch_seconds": 1285200,
+  "person_share": 0.3688
+ },
+ "top_movies": [
+  {
+   "item_id": "film0",
+   "title": "Paper Comets",
+   "year": 2019,
+   "plays": 4,
+   "watch_seconds": 24960,
+   "in_library": true
+  },
+  {
+   "item_id": "film1",
+   "title": "The Long Ferry",
+   "year": 2022,
+   "plays": 3,
+   "watch_seconds": 21780,
+   "in_library": true
+  },
+  {
+   "item_id": "film3",
+   "title": "A Map of Small Hours",
+   "year": 2024,
+   "plays": 2,
+   "watch_seconds": 13200,
+   "in_library": true
+  },
+  {
+   "item_id": "film2",
+   "title": "Winter Static",
+   "year": 1998,
+   "plays": 2,
+   "watch_seconds": 11640,
+   "in_library": true
+  },
+  {
+   "item_id": "film5",
+   "title": "The Understudy's Understudy",
+   "year": 2007,
+   "plays": 1,
+   "watch_seconds": 5580,
+   "in_library": true
+  }
+ ],
+ "top_shows": [
+  {
+   "series_id": "show0",
+   "title": "Harbour Lights",
+   "episodes": 60,
+   "plays": 62,
+   "watch_seconds": 193440,
+   "in_library": true
+  },
+  {
+   "series_id": "show1",
+   "title": "The Night Desk",
+   "episodes": 48,
+   "plays": 48,
+   "watch_seconds": 69120,
+   "in_library": true
+  },
+  {
+   "series_id": "show2",
+   "title": "Small Orchard",
+   "episodes": 20,
+   "plays": 20,
+   "watch_seconds": 54000,
+   "in_library": true
+  },
+  {
+   "series_id": "show3",
+   "title": "Cold Harbour Road",
+   "episodes": 14,
+   "plays": 14,
+   "watch_seconds": 42000,
+   "in_library": true
+  },
+  {
+   "series_id": "show4",
+   "title": "Nine Tiny Planets",
+   "episodes": 22,
+   "plays": 22,
+   "watch_seconds": 33000,
+   "in_library": true
+  }
+ ],
+ "top_episodes": [
+  {
+   "item_id": "s0e7",
+   "series_id": "show0",
+   "title": "The Storm",
+   "show": "Harbour Lights",
+   "season": 1,
+   "number": 8,
+   "plays": 3,
+   "watch_seconds": 9360,
+   "in_library": true
+  },
+  {
+   "item_id": "s0e0",
+   "series_id": "show0",
+   "title": "Part 1",
+   "show": "Harbour Lights",
+   "season": 1,
+   "number": 1,
+   "plays": 1,
+   "watch_seconds": 3120,
+   "in_library": true
+  },
+  {
+   "item_id": "s0e9",
+   "series_id": "show0",
+   "title": "Part 10",
+   "show": "Harbour Lights",
+   "season": 1,
+   "number": 10,
+   "plays": 1,
+   "watch_seconds": 3120,
+   "in_library": true
+  },
+  {
+   "item_id": "s0e10",
+   "series_id": "show0",
+   "title": "Part 11",
+   "show": "Harbour Lights",
+   "season": 2,
+   "number": 1,
+   "plays": 1,
+   "watch_seconds": 3120,
+   "in_library": true
+  },
+  {
+   "item_id": "s0e11",
+   "series_id": "show0",
+   "title": "Part 12",
+   "show": "Harbour Lights",
+   "season": 2,
+   "number": 2,
+   "plays": 1,
+   "watch_seconds": 3120,
+   "in_library": true
+  }
+ ],
+ "months": [
+  {
+   "month": 1,
+   "plays": 21,
+   "watch_seconds": 55620,
+   "coverage": "full"
+  },
+  {
+   "month": 2,
+   "plays": 17,
+   "watch_seconds": 46140,
+   "coverage": "full"
+  },
+  {
+   "month": 3,
+   "plays": 8,
+   "watch_seconds": 21180,
+   "coverage": "full"
+  },
+  {
+   "month": 4,
+   "plays": 14,
+   "watch_seconds": 31440,
+   "coverage": "full"
+  },
+  {
+   "month": 5,
+   "plays": 5,
+   "watch_seconds": 14640,
+   "coverage": "full"
+  },
+  {
+   "month": 6,
+   "plays": 9,
+   "watch_seconds": 22920,
+   "coverage": "full"
+  },
+  {
+   "month": 7,
+   "plays": 4,
+   "watch_seconds": 11580,
+   "coverage": "full"
+  },
+  {
+   "month": 8,
+   "plays": 4,
+   "watch_seconds": 8760,
+   "coverage": "full"
+  },
+  {
+   "month": 9,
+   "plays": 25,
+   "watch_seconds": 64800,
+   "coverage": "full"
+  },
+  {
+   "month": 10,
+   "plays": 25,
+   "watch_seconds": 64920,
+   "coverage": "full"
+  },
+  {
+   "month": 11,
+   "plays": 30,
+   "watch_seconds": 82320,
+   "coverage": "full"
+  },
+  {
+   "month": 12,
+   "plays": 17,
+   "watch_seconds": 49680,
+   "coverage": "full"
+  }
+ ],
+ "busiest_month": {
+  "month": 11,
+  "watch_seconds": 82320
+ },
+ "busiest_date": {
+  "date": "2025-11-23",
+  "watch_seconds": 13500
+ },
+ "weekday_seconds": [
+  46200,
+  38280,
+  41400,
+  37800,
+  30720,
+  125880,
+  153720
+ ],
+ "busiest_weekday": {
+  "weekday": 7,
+  "watch_seconds": 153720
+ },
+ "hour_seconds": [
+  14400,
+  7860,
+  0,
+  0,
+  0,
+  0,
+  1920,
+  3840,
+  2040,
+  4560,
+  9000,
+  10320,
+  10380,
+  15000,
+  10860,
+  7320,
+  4020,
+  11760,
+  29520,
+  60300,
+  79260,
+  84300,
+  59040,
+  48300
+ ],
+ "busiest_hour": {
+  "hour": 21,
+  "watch_seconds": 84300
+ },
+ "genre_coverage": 1.0,
+ "top_genres": [
+  {
+   "name": "Drama",
+   "share": 0.3639,
+   "watch_seconds": 172500
+  },
+  {
+   "name": "Crime",
+   "share": 0.2041,
+   "watch_seconds": 96720
+  },
+  {
+   "name": "Comedy",
+   "share": 0.2035,
+   "watch_seconds": 96480
+  },
+  {
+   "name": "Mystery",
+   "share": 0.0886,
+   "watch_seconds": 42000
+  },
+  {
+   "name": "Science Fiction",
+   "share": 0.0875,
+   "watch_seconds": 41460
+  },
+  {
+   "name": "Romance",
+   "share": 0.0278,
+   "watch_seconds": 13200
+  },
+  {
+   "name": "Thriller",
+   "share": 0.0246,
+   "watch_seconds": 11640
+  }
+ ],
+ "comparisons": [
+  {
+   "kind": "days_non_stop",
+   "value": 5.49
+  },
+  {
+   "kind": "moon_trips",
+   "value": 0.67
+  },
+  {
+   "kind": "space_station_laps",
+   "value": 87.78
+  }
+ ],
+ "flags": {
+  "plays": {
+   "estimated": false,
+   "missing": null,
+   "notes": []
+  },
+  "watch_seconds": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "household": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "top_movies": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "top_shows": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "top_episodes": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "months": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "busiest_month": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "busiest_date": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "weekday_seconds": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "busiest_weekday": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "hour_seconds": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "busiest_hour": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "top_genres": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  },
+  "comparisons": {
+   "estimated": true,
+   "missing": null,
+   "notes": []
+  }
+ }
+}

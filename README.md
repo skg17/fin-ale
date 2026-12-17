@@ -1,11 +1,26 @@
 # Fin-ale
 
-A self-hosted yearly recap for [Jellyfin](https://jellyfin.org), made from your own server's history.
+A yearly recap for [Jellyfin](https://jellyfin.org), made from your own server's history, in your own browser.
 
-**Early development.** Fin-ale can connect to a server and read a year of its activity log, and has the
-turn it into one person's recap on the command line. The recap pages are not built yet.
+**Early development.** The website works from start to finish when run on your own computer. It isn't hosted
+anywhere yet. The same recap can also be printed on the command line.
 
-## Try it
+## Try the website
+
+Needs Python 3.11 or later, Jellyfin 10.9 or later, and an admin API key.
+
+```bash
+python3 tools/build_site.py
+python3 tools/serve_site.py
+```
+
+Then open <http://localhost:8765>. "See an example" shows an invented year, with no server needed. The first
+build downloads Python for the browser (Pyodide, 15 MB) and checks it against pinned hashes.
+
+Run like this, it reaches `http://` home addresses in any browser. A hosted copy can't do that in Safari or on
+an iPhone or iPad, and the connect screen says so.
+
+## Try the command line
 
 Needs Python 3.11 or later, Jellyfin 10.9 or later, and an admin API key
 (Jellyfin Dashboard → API Keys). It has only been run against a live Jellyfin 12.4 server.
@@ -36,17 +51,23 @@ network path could read the key, so only use them on a network you trust.
 
 ## Privacy
 
-- Fin-ale only sends read requests, and only to the address you give it. It ignores proxy settings
-  and does not follow redirects, so the key cannot be passed on to another host.
+- Fin-ale only sends read requests, and only to the address you give it. It does not follow redirects, so
+  the key cannot be passed on to another host. The command line also ignores proxy settings.
 - The server is identified before the key is sent.
 - The key and the history are held in memory only. Neither is logged or written to disk.
+- The website loads nothing from other sites. It stores a finished recap in the browser only if you press
+  "Save in this browser", and "Clear data" removes it. Images are made in the page, never uploaded.
 - A Jellyfin API key has no read-only mode and can control the whole server. Treat it like a password.
 
 ## Development
 
 ```bash
 .venv/bin/pytest
+node --test "tests/web/*.test.js"
 ```
+
+Run `tools/build_site.py` again after changing `web` or `src`, then reload the page.
+`tools/make_example.py` remakes the example year.
 
 Tests run against `src` directly. Run the install command again to update the `fin-ale` command itself.
 An editable install (`-e`) also works, but if macOS marks its `.pth` file as hidden, Python ignores it and
@@ -65,7 +86,22 @@ An editable install (`-e`) also works, but if macOS marks its `.pth` file as hid
 | `recap.py` | One person's year as plain data |
 | `errors.py` | Every failure a person can be shown |
 | `cli.py` | The `fin-ale` command |
+| `browser.py` | What the website calls, inside the browser |
 | `app.py` | FastAPI app. Only a health check so far |
+
+| File in `web` | Job |
+| --- | --- |
+| `app.js` | The screens before and after the recap |
+| `address.js` | Warns when a browser won't reach an address |
+| `jellyfin.js` | Every request to the visitor's server |
+| `worker.js`, `python.js` | Run the Python code in a web worker, and talk to it |
+| `cards.js`, `paint.js`, `words.js` | The cards, the drawing tools, and how numbers and dates read |
+| `player.js` | Steps through the cards |
+| `export.js`, `zip.js` | Saving and sharing images |
+| `saved.js` | Recaps kept in the browser on request |
+| `_headers` | Security headers, for the local server and the future host |
+
+The fonts are Londrina Solid and Schibsted Grotesk, under the SIL Open Font License (see `web/fonts`).
 
 Design notes are in [docs](docs): [features](docs/feature-outline.md),
 [metric definitions](docs/metrics.md), [recap data](docs/recap-data.md) and

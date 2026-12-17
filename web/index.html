@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17181C">
+<title>Fin-ale: your year on Jellyfin</title>
+<meta name="description" content="A yearly recap made from your own Jellyfin server's history, entirely in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./">Fin-ale</a>
+  <nav>
+    <button class="plain" data-open="reads">What it reads</button>
+    <button class="plain" data-open="clear">Clear data</button>
+  </nav>
+</header>
+
+<main>
+  <section id="welcome" class="hero">
+    <div class="words">
+      <h1 tabindex="-1">Your year on Jellyfin, roll the credits</h1>
+      <p class="lead">Fin-ale turns your server's own playback history into a recap you can keep or share.</p>
+      <p>It all happens in this browser tab. Your key and history go nowhere else, and nothing is saved unless you ask.</p>
+      <div class="actions">
+        <button class="main" id="begin">Connect to Jellyfin</button>
+        <button id="example">See an example</button>
+      </div>
+      <p class="small" id="early-warning" hidden></p>
+      <div id="saved" hidden>
+        <h2>Saved in this browser</h2>
+        <ul class="rows" id="saved-list"></ul>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true"><canvas id="poster"></canvas></div>
+  </section>
+
+  <section id="explain" hidden>
+    <h1 tabindex="-1">What Fin-ale reads</h1>
+    <div data-reads></div>
+    <div class="actions">
+      <button class="main" id="explained">Got it, continue</button>
+    </div>
+  </section>
+
+  <section id="connect" hidden>
+    <h1 tabindex="-1">Connect to your server</h1>
+    <div class="note stop" id="browser-note" hidden></div>
+    <form id="connect-form" autocomplete="off" novalidate>
+      <label for="url">Server address</label>
+      <input id="url" type="text" inputmode="url" placeholder="https://jellyfin.example.com" required
+        spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="url-advice">
+      <div id="url-advice" aria-live="polite"></div>
+      <button type="button" class="plain" data-open="addresses">Which address should I use?</button>
+
+      <label for="key">Admin API key</label>
+      <div class="with-button">
+        <input id="key" type="password" required spellcheck="false" autocapitalize="none" autocomplete="off"
+          aria-describedby="key-help">
+        <button type="button" id="show-key" aria-pressed="false">Show</button>
+      </div>
+      <p class="small" id="key-help">In Jellyfin, open Dashboard, then API Keys, and make one called Fin-ale.
+        A key can control your whole server, so delete it when you're done.</p>
+      <div id="connect-error" class="note stop" role="alert" hidden></div>
+      <p id="key-goes" class="small"></p>
+      <div class="actions"><button class="main" id="connect-button">Connect</button></div>
+    </form>
+  </section>
+
+  <section id="choose" hidden>
+    <h1 tabindex="-1">Whose year?</h1>
+    <p id="server-line"></p>
+    <form id="choose-form">
+      <fieldset><legend>Year</legend><div class="chips" id="years"></div></fieldset>
+      <p class="small" id="coverage" aria-live="polite"></p>
+      <fieldset><legend>Person</legend><div class="chips" id="people"></div></fieldset>
+      <p class="small">Share someone else's recap only if they're happy with it.</p>
+      <label for="zone">Time zone</label>
+      <select id="zone"></select>
+      <p class="small">Decides which day and hour things were watched.</p>
+      <div id="choose-error" class="note stop" role="alert" hidden></div>
+      <div class="actions"><button class="main" id="make">Make the recap</button></div>
+    </form>
+  </section>
+
+  <section id="progress" hidden>
+    <h1 tabindex="-1">Making the recap</h1>
+    <ol class="stages" id="stages"></ol>
+    <p class="visually-hidden" id="stage-said" aria-live="polite"></p>
+    <div class="actions"><button id="cancel">Cancel</button></div>
+  </section>
+
+  <section id="end" hidden>
+    <h1 tabindex="-1">Before you go</h1>
+    <div class="steps">
+      <div id="delete-key">
+        <h2>Delete the API key</h2>
+        <p>You don't need it any more. In Jellyfin, open Dashboard, then API Keys, and remove the one you made for Fin-ale.</p>
+        <p><a id="server-link" target="_blank" rel="noreferrer">Open your server</a></p>
+      </div>
+      <div>
+        <h2>Keep next year's history</h2>
+        <p>Next year's recap needs a full year in Jellyfin's activity log. Don't run the Clean Activity Log task, or set it to keep at least 400 days.</p>
+      </div>
+      <div>
+        <h2>Keep this recap</h2>
+        <p>Closing this tab forgets everything. You can save the finished recap in this browser, without the key, the history or the artwork.</p>
+        <button id="keep">Save in this browser</button>
+        <p class="small" id="kept" role="status"></p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="main" id="again">Make another</button>
+      <button id="back-to-recap">Back to the recap</button>
+    </div>
+  </section>
+</main>
+
+<section id="recap" hidden aria-label="Recap">
+  <div class="top">
+    <div class="ticks" id="ticks"></div>
+    <div class="tools">
+      <button id="overview-button" aria-pressed="false">All cards</button>
+      <button id="export-button">Save or share</button>
+      <button id="leave">Finish</button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <button class="turn" id="previous" aria-label="Previous card">&#8592;</button>
+    <canvas id="card" role="img" aria-describedby="card-text"></canvas>
+    <button class="turn" id="next" aria-label="Next card">&#8594;</button>
+  </div>
+  <div id="card-text" class="visually-hidden" aria-live="polite"></div>
+  <div class="grid" id="overview" hidden></div>
+</section>
+
+<dialog id="reads" aria-labelledby="reads-title">
+  <h2 id="reads-title">What Fin-ale reads</h2>
+  <div data-reads></div>
+  <div class="actions"><button class="main" data-close>Close</button></div>
+</dialog>
+
+<dialog id="addresses" aria-labelledby="addresses-title">
+  <h2 id="addresses-title">Which address should I use?</h2>
+  <p>The best one starts with <code>https://</code>. It works in every browser, on every device.</p>
+  <h3>On a computer at home, in Chrome, Edge or Brave</h3>
+  <p>Your home network address works too, such as <code>http://192.168.1.20:8096</code>. The browser will ask to
+    let this site reach your local network. If you blocked that earlier, click the icon beside this page's address,
+    allow local network access, and reload.</p>
+  <h3>On an iPhone or iPad, or in Safari</h3>
+  <p>Only <code>https://</code> works. This is a rule in Safari, and every browser on an iPhone or iPad follows it.</p>
+  <h3>How to get an https:// address</h3>
+  <ul>
+    <li><strong>Tailscale</strong> gives your server a private one, with nothing open to the internet. Turn on MagicDNS
+      and HTTPS certificates in its admin console, then run <code>tailscale serve --bg 8096</code> on the server. It
+      prints an address ending in <code>.ts.net</code>, which works on devices signed in to your Tailscale.
+      <a href="https://tailscale.com/docs/features/tailscale-serve" target="_blank" rel="noreferrer">Tailscale's guide</a></li>
+    <li><strong>A reverse proxy</strong> such as Caddy suits a server with its own domain name.
+      <a href="https://jellyfin.org/docs/general/post-install/networking/reverse-proxy/" target="_blank" rel="noreferrer">Jellyfin's guide</a></li>
+  </ul>
+  <h3>If a proxy asks you to sign in first</h3>
+  <p>Fin-ale can't get past a sign-in page in front of Jellyfin. Use the address from inside your home instead.</p>
+  <div class="actions"><button class="main" data-close>Close</button></div>
+</dialog>
+
+<dialog id="clear" aria-labelledby="clear-title">
+  <h2 id="clear-title">Clear data</h2>
+  <p>This forgets the server address, the key and the history in this tab, and deletes every recap saved in this browser. It can't be undone.</p>
+  <p>Your Jellyfin server, its history and any images you saved are not affected.</p>
+  <div class="actions"><button class="main" id="clear-now">Clear everything</button><button data-close>Cancel</button></div>
+</dialog>
+
+<dialog id="export" class="wide" aria-labelledby="export-title">
+  <h2 id="export-title">Save or share</h2>
+  <div class="split">
+    <canvas id="export-preview" role="img" aria-label="Preview of the first chosen card"></canvas>
+    <div>
+      <fieldset><legend>Shape</legend><div class="chips">
+        <label class="chip"><input type="radio" name="size" value="story" checked><span>Story, 9:16</span></label>
+        <label class="chip"><input type="radio" name="size" value="square"><span>Square, 1:1</span></label>
+      </div></fieldset>
+      <fieldset><legend>Cards</legend><div class="checks" id="export-cards"></div></fieldset>
+      <label class="check" id="export-name-row"><input type="checkbox" id="export-name"><span>Show the name on the opening title</span></label>
+      <p class="small">Images are made in this tab. Nothing is uploaded.</p>
+      <p class="small" id="export-status" role="status"></p>
+      <div class="actions">
+        <button class="main" id="save-images">Save to this device</button>
+        <button id="share-images">Share</button>
+        <button data-close>Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="confirm-share" aria-labelledby="share-title">
+  <h2 id="share-title">Share these?</h2>
+  <p id="share-what"></p>
+  <p>You choose where they go next. Fin-ale doesn't post or upload anything itself.</p>
+  <div class="actions"><button class="main" id="share-now">Share</button><button data-close>Cancel</button></div>
+</dialog>
+
+<template id="reads-text">
+  <div class="two">
+    <div>
+      <h3>It reads</h3>
+      <ul>
+        <li>Your server's name and version</li>
+        <li>Jellyfin's activity log: what was played, when, by whom and on which device</li>
+        <li>The names of the people on your server</li>
+        <li>Library details for shows, movies and what was played: title, type, length, genres and artwork</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It never</h3>
+      <ul>
+        <li>Changes or deletes anything on your server</li>
+        <li>Sends your key, history or recap to us or anyone else</li>
+        <li>Shows what other people watched. The household card only has combined totals</li>
+        <li>Uses cookies or tracking</li>
+      </ul>
+    </div>
+  </div>
+  <p>Everyone's history for the year is read, because the log can't be filtered by person. It stays in this tab's memory
+    and is gone when you close it. Watch time is an estimate from when things were started and stopped, so it
+    includes pauses.</p>
+</template>
+<noscript><p class="note stop">Fin-ale needs JavaScript, because everything happens in your browser.</p></noscript>
+</body>
+</html>
